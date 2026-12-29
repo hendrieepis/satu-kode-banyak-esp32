@@ -20,7 +20,7 @@ Jangan lanjut sebelum langkah yang sekarang berhasil.
 
 | Langkah | Yang dikerjakan | Tandanya berhasil |
 |---|---|---|
-| 0 | Siapkan alat dan kode | foldernya terbuka di VS Code |
+| 0 | Siapkan alat, kode, dan pioarduino | `pio pkg list` menampilkan `pioarduino` |
 | 1 | Kenali tipe ESP32 kalian | tahu harus memakai `esp32`, `c6`, atau `s3` |
 | 2 | Cocokkan nomor pin | `papan.h` sesuai papan kalian |
 | 3 | Kompilasi semua tipe | tiga kali `SUCCESS` |
@@ -30,18 +30,21 @@ Jangan lanjut sebelum langkah yang sekarang berhasil.
 | 7 | Dua papan dengan chip yang sama | masing-masing punya nama sendiri |
 | 8 | Biarkan GitHub yang mengecek | centang hijau di tab Actions |
 
-### Langkah 0: siapkan alat dan kode
+### Langkah 0: siapkan alat, kode, dan pioarduino
 
 Yang diperlukan:
 
 - Satu papan ESP32, tipe apa saja dari tabel di langkah 1
 - Kabel USB **data**. Kabel yang cuma bisa mengisi daya tidak akan terbaca laptop.
 - Modul relay, kalau di papan kalian belum ada. Untuk latihan, LED dengan resistor 220 ohm juga bisa.
-- VS Code dengan ekstensi PlatformIO
+- [VS Code](https://code.visualstudio.com/), [Git](https://git-scm.com/downloads), dan [Python](https://www.python.org/downloads/) 3.10 atau lebih baru
+- Internet dan ruang kosong beberapa GB, untuk unduhan pertama
 
 > **Jangan sambungkan lampu 220 V dulu.** Semua langkah di sini cukup dengan kabel USB. Relay yang bekerja terdengar "klik", dan biasanya lampu kecil di dekatnya ikut menyala.
 
-Ambil kodenya:
+**0a. Pasang PlatformIO.** Di VS Code, klik ikon **Extensions** di kiri, cari `PlatformIO IDE`, lalu klik **Install**. Tunggu sampai selesai, lalu tutup dan buka lagi VS Code.
+
+**0b. Ambil kodenya.**
 
 ```bash
 git clone https://github.com/hendrieepis/satu-kode-banyak-esp32.git
@@ -53,6 +56,44 @@ Belum pernah pakai Git? Klik **Code**, **Download ZIP**, lalu ekstrak. Itu cukup
 Di VS Code, pilih **File**, **Open Folder**, lalu buka folder yang isinya langsung `platformio.ini`.
 
 Semua perintah di bawah diketik di **terminal PlatformIO**: klik ikon PlatformIO di kiri, lalu **Quick Access**, **Miscellaneous**, **New Terminal**.
+
+**0c. Siapkan pioarduino.** Platform `espressif32` resmi yang dipakai di episode sebelumnya belum mendukung Arduino di ESP32-C6. Jadi kita pakai [pioarduino](https://github.com/pioarduino/platform-espressif32), buatan komunitas.
+
+**pioarduino tidak perlu diunduh atau dipasang sendiri.** Tidak ada tombol install yang harus dicari. Alamatnya sudah ditulis di `platformio.ini`:
+
+```ini
+platform = https://github.com/pioarduino/platform-espressif32/releases/download/55.03.311/platform-espressif32.zip
+```
+
+PlatformIO membaca baris itu, lalu mengunduh semuanya sendiri. File zip-nya jangan diunduh atau diekstrak manual.
+
+Cek dulu versi PlatformIO-nya, minimal 6.1.19:
+
+```bash
+pio --version
+```
+
+Kurang dari itu? Jalankan `pio upgrade`. Setelah itu, mulai unduhannya:
+
+```bash
+pio pkg install -e c6
+```
+
+Yang pertama kali bisa lama. Jangan ditutup sebelum selesai. Lalu pastikan sudah terpasang:
+
+```bash
+pio pkg list -e c6
+```
+
+Di baris `Platform` harus ada tulisan `pioarduino`:
+
+```
+Platform espressif32 @ 55.3.311 (required: https://github.com/pioarduino/platform-espressif32/...)
+```
+
+Namanya memang tetap `espressif32`. Yang membedakan adalah alamatnya.
+
+**Mau memakainya di proyek kalian sendiri?** Buka `platformio.ini` proyek itu, lalu ganti baris `platform = espressif32` dengan baris `platform` di atas. Versi Arduino-nya ikut naik ke versi 3, jadi sebagian kode lama, misalnya PWM dengan `ledcSetup`, perlu [disesuaikan](https://docs.espressif.com/projects/arduino-esp32/en/latest/migration_guides/2.x_to_3.0.html).
 
 ### Langkah 1: kenali tipe ESP32 kalian
 
@@ -121,7 +162,7 @@ Papannya belum perlu dicolok.
 pio run
 ```
 
-Yang pertama kali bisa lama, karena PlatformIO mengunduh alat-alatnya dulu. Hasil akhirnya:
+Yang pertama kali masih bisa lama, karena alat untuk tipe lain ikut diunduh. Hasil akhirnya:
 
 ```
 Environment    Status    Duration
@@ -322,6 +363,7 @@ Cara ini sudah dicoba di papan relay ESP32-C6. Di papan lain, letak dan nama tom
 
 | Yang muncul | Sebabnya | Yang dilakukan |
 |---|---|---|
+| Unduhan pioarduino gagal atau berhenti | internetnya putus, atau Git dan Python-nya belum ada | cek `git --version` dan `python --version`, lalu ulangi `pio pkg install -e c6` |
 | `This board doesn't support arduino framework!` | baris `platform` memakai `espressif32` resmi | pakai alamat pioarduino seperti di `platformio.ini` ini |
 | Kompilasi gagal sekali setelah membuka proyek lain | dua platform berbagi folder yang sama | jalankan `pio run` sekali lagi |
 | `Papan ini belum punya daftar pin` | tipenya belum ada di `papan.h` | [langkah 6](#langkah-6-tambah-tipe-baru) |
