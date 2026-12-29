@@ -40,12 +40,11 @@ Papannya cuma satu dan tidak akan bertambah? Tulis saja pinnya langsung di progr
 
 ```mermaid
 flowchart TD
-  A["main.cpp: satu program"] --> C{"Kompilasi untuk apa?"}
+  A["main.cpp: satu program"] --> C["Kompilasi untuk satu tipe"]
   B["papan.h: daftar pin"] --> C
-  C -->|esp32| D["Relay di pin 26"]
-  C -->|c6| E["Relay di pin 19"]
-  C -->|s3| F["Relay di pin 2"]
-  C -->|belum terdaftar| G["Ditolak di laptop"]
+  C --> D{"Tipenya ada di papan.h?"}
+  D -->|ada| E["Pin tipe itu dipakai. esp32: 26, c6: 19, s3: 2"]
+  D -->|belum ada| F["Ditolak di laptop"]
 ```
 
 `main.cpp` tidak pernah menyebut nomor pin. Dia cuma bilang "nyalakan `RELAY`". Nomornya diambil dari [`include/papan.h`](include/papan.h), sesuai tipe yang dipilih.
