@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/satu-kode-banyak-esp32/langkah/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Langkah demi langkah - Satu Kode, Banyak ESP32</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Langkah demi langkah";
+        var mkdocs_page_input_path = "langkah.md";
+        var mkdocs_page_url = "/satu-kode-banyak-esp32/langkah/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Satu Kode, Banyak ESP32
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Kenapa menarik</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../baca-dulu/">Baca ini dulu</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Langkah demi langkah</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-0-siapkan-alat-kode-dan-pioarduino">Langkah 0: siapkan alat, kode, dan pioarduino</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-1-kenali-tipe-esp32-kalian">Langkah 1: kenali tipe ESP32 kalian</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-2-cocokkan-nomor-pin">Langkah 2: cocokkan nomor pin</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-3-kompilasi-semua-tipe">Langkah 3: kompilasi semua tipe</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-4-upload-ke-papan-kalian">Langkah 4: upload ke papan kalian</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-5-uji-high-atau-low">Langkah 5: uji HIGH atau LOW</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-6-tambah-tipe-baru">Langkah 6: tambah tipe baru</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-7-dua-papan-dengan-chip-yang-sama">Langkah 7: dua papan dengan chip yang sama</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-8-biarkan-github-yang-mengecek">Langkah 8: biarkan GitHub yang mengecek</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../restart/">Restart terus?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Satu Kode, Banyak ESP32</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Langkah demi langkah</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="tutorial">Tutorial</h1>
+<p>Jangan lanjut sebelum langkah yang sekarang berhasil.</p>
+<table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Yang dikerjakan</th>
+<th>Tandanya berhasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Siapkan alat, kode, dan pioarduino</td>
+<td><code>pio pkg list</code> menampilkan <code>pioarduino</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td>Kenali tipe ESP32 kalian</td>
+<td>tahu harus memakai <code>esp32</code>, <code>c6</code>, atau <code>s3</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Cocokkan nomor pin</td>
+<td><code>papan.h</code> sesuai papan kalian</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Kompilasi semua tipe</td>
+<td>tiga kali <code>SUCCESS</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Upload ke papan kalian</td>
+<td>muncul <code>pin ...: nyala</code> dan <code>pin ...: mati</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Uji HIGH atau LOW</td>
+<td>relay mati 5 detik, nyala 1 detik</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Tambah tipe baru</td>
+<td>awalnya ditolak, lalu <code>SUCCESS</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Dua papan dengan chip yang sama</td>
+<td>masing-masing punya nama sendiri</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Biarkan GitHub yang mengecek</td>
+<td>centang hijau di tab Actions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="langkah-0-siapkan-alat-kode-dan-pioarduino">Langkah 0: siapkan alat, kode, dan pioarduino</h2>
+<p>Yang diperlukan:</p>
+<ul>
+<li>Satu papan ESP32, tipe apa saja dari tabel di langkah 1</li>
+<li>Kabel USB <strong>data</strong>. Kabel yang cuma bisa mengisi daya tidak akan terbaca laptop.</li>
+<li>Modul relay, kalau di papan kalian belum ada. Untuk latihan, LED dengan resistor 220 ohm juga bisa.</li>
+<li><a href="https://code.visualstudio.com/">VS Code</a>, <a href="https://git-scm.com/downloads">Git</a>, dan <a href="https://www.python.org/downloads/">Python</a> 3.10 atau lebih baru</li>
+<li>Internet dan ruang kosong beberapa GB, untuk unduhan pertama</li>
+</ul>
+<blockquote>
+<p><strong>Jangan sambungkan lampu 220 V dulu.</strong> Semua langkah di sini cukup dengan kabel USB. Relay yang bekerja terdengar "klik", dan biasanya lampu kecil di dekatnya ikut menyala.</p>
+</blockquote>
+<p><strong>0a. Pasang PlatformIO.</strong> Di VS Code, klik ikon <strong>Extensions</strong> di kiri, cari <code>PlatformIO IDE</code>, lalu klik <strong>Install</strong>. Tunggu sampai selesai, lalu tutup dan buka lagi VS Code.</p>
+<p><strong>0b. Ambil kodenya.</strong></p>
+<pre><code class="language-bash">git clone https://github.com/hendrieepis/satu-kode-banyak-esp32.git
+cd satu-kode-banyak-esp32
+</code></pre>
+<p>Belum pernah pakai Git? Klik <strong>Code</strong>, <strong>Download ZIP</strong>, lalu ekstrak. Itu cukup sampai langkah 7. Langkah 8 butuh <code>git clone</code>.</p>
+<p>Di VS Code, pilih <strong>File</strong>, <strong>Open Folder</strong>, lalu buka folder yang isinya langsung <code>platformio.ini</code>.</p>
+<p>Semua perintah di bawah diketik di <strong>terminal PlatformIO</strong>: klik ikon PlatformIO di kiri, lalu <strong>Quick Access</strong>, <strong>Miscellaneous</strong>, <strong>New Terminal</strong>.</p>
+<p><strong>0c. Siapkan pioarduino.</strong> Platform <code>espressif32</code> resmi yang dipakai di episode sebelumnya belum mendukung Arduino di ESP32-C6. Jadi kita pakai <a href="https://github.com/pioarduino/platform-espressif32">pioarduino</a>, buatan komunitas.</p>
+<p><strong>pioarduino tidak perlu diunduh atau dipasang sendiri.</strong> Tidak ada tombol install yang harus dicari. Alamatnya sudah ditulis di <code>platformio.ini</code>:</p>
+<pre><code class="language-ini">platform = https://github.com/pioarduino/platform-espressif32/releases/download/55.03.311/platform-espressif32.zip
+</code></pre>
+<p>PlatformIO membaca baris itu, lalu mengunduh semuanya sendiri. File zip-nya jangan diunduh atau diekstrak manual.</p>
+<p>Cek dulu versi PlatformIO-nya, minimal 6.1.19:</p>
+<pre><code class="language-bash">pio --version
+</code></pre>
+<p>Kurang dari itu? Jalankan <code>pio upgrade</code>. Setelah itu, mulai unduhannya:</p>
+<pre><code class="language-bash">pio pkg install -e c6
+</code></pre>
+<p>Yang pertama kali bisa lama. Jangan ditutup sebelum selesai. Lalu pastikan sudah terpasang:</p>
+<pre><code class="language-bash">pio pkg list -e c6
+</code></pre>
+<p>Di baris <code>Platform</code> harus ada tulisan <code>pioarduino</code>:</p>
+<pre><code>Platform espressif32 @ 55.3.311 (required: https://github.com/pioarduino/platform-espressif32/...)
+</code></pre>
+<p>Namanya memang tetap <code>espressif32</code>. Yang membedakan adalah alamatnya.</p>
+<p><strong>Mau memakainya di proyek kalian sendiri?</strong> Buka <code>platformio.ini</code> proyek itu, lalu ganti baris <code>platform = espressif32</code> dengan baris <code>platform</code> di atas. Versi Arduino-nya ikut naik ke versi 3, jadi sebagian kode lama, misalnya PWM dengan <code>ledcSetup</code>, perlu <a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/migration_guides/2.x_to_3.0.html">disesuaikan</a>.</p>
+<h2 id="langkah-1-kenali-tipe-esp32-kalian">Langkah 1: kenali tipe ESP32 kalian</h2>
+<p>Lihat tulisan di kaleng logam papannya, atau di halaman tempat kalian membeli.</p>
+<table>
+<thead>
+<tr>
+<th>Tulisan di chip atau modul</th>
+<th>Tipe</th>
+<th>Nama di proyek ini</th>
+<th>Sudah dicoba di alat?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP32-WROOM-32, ESP32-D0WD</td>
+<td>ESP32 biasa</td>
+<td><code>esp32</code></td>
+<td>belum, baru kompilasi</td>
+</tr>
+<tr>
+<td>ESP32-C6</td>
+<td>ESP32-C6</td>
+<td><code>c6</code></td>
+<td>sudah, di papan relay C6</td>
+</tr>
+<tr>
+<td>M5StickS3</td>
+<td>ESP32-S3</td>
+<td><code>s3</code></td>
+<td>belum, baru kompilasi</td>
+</tr>
+</tbody>
+</table>
+<p>Tipenya tidak ada di tabel, misalnya ESP32-C3? Baca sampai langkah 3, lalu lanjut ke <a href="#langkah-6-tambah-tipe-baru">langkah 6</a>.</p>
+<p>Punya ESP32-S3 selain M5StickS3? Ganti juga baris <code>board</code> di bagian <code>[env:s3]</code>, sesuai <a href="https://docs.platformio.org/en/latest/boards/index.html#espressif-32">daftar board PlatformIO</a>.</p>
+<p>Nama <code>esp32</code>, <code>c6</code>, dan <code>s3</code> itu buatan sendiri, ditulis di <a href="https://github.com/hendrieepis/satu-kode-banyak-esp32/blob/main/platformio.ini"><code>platformio.ini</code></a>:</p>
+<pre><code class="language-ini">[env:c6]                       ; nama buatan kita, dipakai di perintah
+board = esp32-c6-devkitc-1     ; nama resmi dari PlatformIO, jangan dikarang
+</code></pre>
+<h2 id="langkah-2-cocokkan-nomor-pin">Langkah 2: cocokkan nomor pin</h2>
+<p>Buka <code>include/papan.h</code>, lalu cari bagian untuk tipe kalian. Contohnya ESP32-C6:</p>
+<pre><code class="language-cpp">#elif CONFIG_IDF_TARGET_ESP32C6
+const int RELAY = 19;
+const int NYALA = HIGH;
+</code></pre>
+<ul>
+<li><strong>Relay menempel di papan:</strong> ganti <code>19</code> dengan pin yang tertulis di keterangan papan kalian.</li>
+<li><strong>Relay atau LED terpisah:</strong> pilih pin yang aman, lalu sambungkan ke situ. Ground modul dan ground ESP32 harus tersambung.</li>
+</ul>
+<p><code>NYALA</code> biarkan dulu. Kita uji di langkah 5.</p>
+<p>Cukup ubah bagian tipe kalian. Bagian tipe lain tidak ikut dipakai, karena waktu kompilasi cuma satu bagian yang diambil:</p>
+<table>
+<thead>
+<tr>
+<th>Perintahnya</th>
+<th>Yang diambil dari <code>papan.h</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pio run -e esp32</code></td>
+<td>bagian <code>ESP32</code></td>
+</tr>
+<tr>
+<td><code>pio run -e c6</code></td>
+<td>bagian <code>ESP32C6</code></td>
+</tr>
+<tr>
+<td><code>pio run -e s3</code></td>
+<td>bagian <code>ESP32S3</code></td>
+</tr>
+</tbody>
+</table>
+<p>Tulisan <code>CONFIG_IDF_TARGET_...</code> tidak perlu dibuat sendiri. Itu sudah disediakan, mengikuti <code>board</code> di <code>platformio.ini</code>.</p>
+<p><strong>Pin yang jangan dipakai untuk relay:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tipe</th>
+<th>Biasanya untuk flash atau PSRAM</th>
+<th>Ikut menentukan cara menyala</th>
+<th>Dipakai USB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP32 biasa</td>
+<td>6 sampai 11. Di sebagian modul, 16 dan 17 juga</td>
+<td>0, 2, 5, 12, 15</td>
+<td>-</td>
+</tr>
+<tr>
+<td>ESP32-C3</td>
+<td>12 sampai 17</td>
+<td>2, 8, 9</td>
+<td>18, 19</td>
+</tr>
+<tr>
+<td>ESP32-C6</td>
+<td>24 sampai 30</td>
+<td>4, 5, 8, 9, 15</td>
+<td>12, 13</td>
+</tr>
+<tr>
+<td>ESP32-S3</td>
+<td>26 sampai 32. Di sebagian modul, 33 sampai 37 juga</td>
+<td>0, 3, 45, 46</td>
+<td>19, 20</td>
+</tr>
+</tbody>
+</table>
+<p>Di ESP32 biasa, pin 34 sampai 39 cuma bisa membaca, jadi tidak bisa menyalakan relay.</p>
+<p>Perhatikan pin 19: di C6 aman, tapi di C3 dan S3 dipakai USB. Itulah kenapa nomor pin tidak boleh asal disalin.</p>
+<h2 id="langkah-3-kompilasi-semua-tipe">Langkah 3: kompilasi semua tipe</h2>
+<p>Papannya belum perlu dicolok.</p>
+<pre><code class="language-bash">pio run
+</code></pre>
+<p>Yang pertama kali masih bisa lama, karena alat untuk tipe lain ikut diunduh. Hasil akhirnya:</p>
+<pre><code>Environment    Status    Duration
+-------------  --------  ------------
+esp32          SUCCESS   00:00:07.501
+c6             SUCCESS   00:00:03.570
+s3             SUCCESS   00:00:04.281
+</code></pre>
+<p><code>SUCCESS</code> di sini cuma berarti kodenya bisa dikompilasi. Belum tentu pinnya benar. Kode yang restart terus di video juga <code>SUCCESS</code>.</p>
+<h2 id="langkah-4-upload-ke-papan-kalian">Langkah 4: upload ke papan kalian</h2>
+<p>Colokkan <strong>satu</strong> papan saja. Kalau dua papan tercolok, PlatformIO bisa salah pilih.</p>
+<p>Pilih satu perintah yang sesuai:</p>
+<table>
+<thead>
+<tr>
+<th>Papan kalian</th>
+<th>Perintahnya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP32 biasa</td>
+<td><code>pio run -e esp32 -t upload</code></td>
+</tr>
+<tr>
+<td>ESP32-C6</td>
+<td><code>pio run -e c6 -t upload</code></td>
+</tr>
+<tr>
+<td>M5StickS3</td>
+<td><code>pio run -e s3 -t upload</code></td>
+</tr>
+</tbody>
+</table>
+<p>Setelah <code>SUCCESS</code>, buka monitornya:</p>
+<pre><code class="language-bash">pio device monitor
+</code></pre>
+<p>Di papan C6 muncul:</p>
+<pre><code>pin 19: mati
+pin 19: nyala
+pin 19: mati
+</code></pre>
+<p>Nomornya mengikuti pin di <code>papan.h</code>. Tekan <strong>Ctrl+C</strong> untuk keluar sebelum upload berikutnya.</p>
+<p><strong>Salah pilih tipe?</strong> Tenang, ditolak. Program di papan tidak berubah:</p>
+<pre><code>A fatal error occurred: This chip is ESP32-C6, not ESP32. Wrong chip argument?
+</code></pre>
+<p><strong>Upload <code>SUCCESS</code>, tapi alatnya diam dan monitornya kosong?</strong> Papannya mungkin masih menunggu upload. Cabut kabelnya, lalu colokkan lagi <strong>tanpa</strong> menekan BOOT.</p>
+<h2 id="langkah-5-uji-high-atau-low">Langkah 5: uji HIGH atau LOW</h2>
+<p>Ada relay yang menyala waktu diberi HIGH, ada yang menyala waktu diberi LOW. Yang kedua disebut <strong>aktif LOW</strong>. Jangan cuma percaya keterangan penjual. Papan C6 di video ditulis "aktif LOW", ternyata setelah diuji aktif HIGH.</p>
+<p>Program ini sengaja dibuat tidak seimbang, supaya gampang dibedakan. Lihat lampu kecil di dekat relay:</p>
+<table>
+<thead>
+<tr>
+<th>Yang terlihat</th>
+<th>Artinya</th>
+<th>Yang dilakukan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mati 5 detik, nyala 1 detik</td>
+<td>sudah benar</td>
+<td>tidak ada</td>
+</tr>
+<tr>
+<td>nyala 5 detik, mati 1 detik</td>
+<td>terbalik</td>
+<td>ganti <code>HIGH</code> menjadi <code>LOW</code> di baris <code>NYALA</code>, atau sebaliknya</td>
+</tr>
+<tr>
+<td>diam, padahal monitornya jalan</td>
+<td>pinnya salah, atau kabelnya lepas</td>
+<td>periksa lagi langkah 2</td>
+</tr>
+</tbody>
+</table>
+<p>Setelah mengganti, upload lagi dan pastikan sekarang sudah benar.</p>
+<p>Yang diganti cukup <code>NYALA</code>. <code>MATI</code> ikut sendiri, karena di baris terakhir <code>papan.h</code> tertulis <code>MATI = !NYALA</code>, artinya kebalikan dari <code>NYALA</code>. File <code>main.cpp</code> juga tidak perlu disentuh.</p>
+<h2 id="langkah-6-tambah-tipe-baru">Langkah 6: tambah tipe baru</h2>
+<p>Contohnya ESP32-C3. Tidak punya papannya pun bisa dicoba, karena ini cuma kompilasi.</p>
+<p><strong>6a.</strong> Tambahkan di paling bawah <code>platformio.ini</code>:</p>
+<pre><code class="language-ini">[env:c3]
+board = esp32-c3-devkitm-1
+</code></pre>
+<p><strong>6b.</strong> Kompilasi:</p>
+<pre><code class="language-bash">pio run -e c3
+</code></pre>
+<p>Hasilnya ditolak:</p>
+<pre><code>include/papan.h:19:2: error: #error &quot;Papan ini belum punya daftar pin&quot;
+</code></pre>
+<p><strong>Ini bukan kerusakan.</strong> Pesannya kita tulis sendiri di <code>papan.h</code>, supaya papan yang belum punya daftar pin berhenti di laptop, bukan restart terus di lapangan. Kalau di bawahnya ada error lain, abaikan dulu. Itu akibat dari yang pertama.</p>
+<p><strong>6c.</strong> Di <code>papan.h</code>, tambahkan ini tepat <strong>di atas</strong> baris <code>#else</code>:</p>
+<pre><code class="language-cpp">#elif CONFIG_IDF_TARGET_ESP32C3
+const int RELAY = 4;
+const int NYALA = HIGH;
+
+</code></pre>
+<p>Angka <code>4</code> cuma contoh. Sesuaikan dengan papan kalian.</p>
+<p><strong>6d.</strong> Kompilasi lagi dengan <code>pio run -e c3</code>. Sekarang <code>SUCCESS</code>, dan <code>main.cpp</code> tidak diubah sama sekali.</p>
+<p>Untuk tipe lain, akhirannya diganti: <code>ESP32S2</code>, <code>ESP32C5</code>, <code>ESP32H2</code>, <code>ESP32P4</code>, dan seterusnya. Tulis tanpa tanda strip.</p>
+<h2 id="langkah-7-dua-papan-dengan-chip-yang-sama">Langkah 7: dua papan dengan chip yang sama</h2>
+<p>Lewati langkah ini kalau papan C6 kalian cuma satu macam.</p>
+<p>Misalnya kalian punya dua papan ESP32-C6 beda merek. Merek A relay-nya di pin 19, merek B di pin 18 dan aktif LOW. Chip-nya sama, jadi salah upload <strong>tidak</strong> akan ditolak. Kita sendiri yang harus membedakannya.</p>
+<p><strong>7a.</strong> Di <code>platformio.ini</code>, beri merek B nama sendiri:</p>
+<pre><code class="language-ini">[env:c6-b]
+extends = env:c6
+build_flags =
+  ${env:c6.build_flags}
+  -DPAPAN_C6_B
+</code></pre>
+<p>Artinya: sama dengan <code>c6</code>, tapi diberi tanda <code>PAPAN_C6_B</code>.</p>
+<p><strong>7b.</strong> Di <code>papan.h</code>, baris <code>#if</code> yang pertama diganti menjadi seperti ini:</p>
+<pre><code class="language-cpp">#if defined(PAPAN_C6_B)
+const int RELAY = 18;
+const int NYALA = LOW;
+
+#elif CONFIG_IDF_TARGET_ESP32
+</code></pre>
+<p>Merek B harus ditulis <strong>paling atas</strong>. Kalau ditaruh di bawah, dia keburu cocok dengan bagian ESP32-C6 yang umum.</p>
+<p><strong>7c.</strong> Upload ke merek B dengan <code>pio run -e c6-b -t upload</code>.</p>
+<p><strong>7d.</strong> Tempel label di alatnya: <code>c6</code> atau <code>c6-b</code>. Dari luar, dan dari pesan upload, keduanya terlihat sama.</p>
+<h2 id="langkah-8-biarkan-github-yang-mengecek">Langkah 8: biarkan GitHub yang mengecek</h2>
+<p>Sekarang <code>git clone</code> tadi masih terhubung ke repo ini, jadi kalian belum bisa push. Hubungkan dulu ke repo milik sendiri.</p>
+<p><strong>8a.</strong> Di GitHub, buat repo baru yang <strong>kosong</strong>. Jangan centang <em>Add a README</em>.</p>
+<p><strong>8b.</strong> Ganti alamatnya, lalu kirim. <code>NAMA-KALIAN</code> dan <code>NAMA-REPO</code> diganti punya kalian:</p>
+<pre><code class="language-bash">git remote set-url origin https://github.com/NAMA-KALIAN/NAMA-REPO.git
+git add .
+git commit -m &quot;Sesuaikan pin dengan papan saya&quot;
+git push -u origin main
+</code></pre>
+<p>Muncul <code>nothing to commit</code>? Berarti tidak ada file yang kalian ubah. Lanjut saja ke <code>git push</code>.</p>
+<p><strong>8c.</strong> Buka tab <strong>Actions</strong>. Tunggu beberapa menit sampai muncul centang hijau. Setiap kali kalian push ke <code>main</code>, semua tipe dikompilasi ulang. Jadi kalau perubahan untuk C6 merusak kompilasi ESP32 biasa, langsung ketahuan.</p>
+<p>GitHub cuma mengompilasi. Dia tidak bisa tahu pin relay-nya benar atau salah. Itu tetap harus dicoba di alat.</p>
+<p><strong>8d.</strong> Mau membuat rilis? Beri tag:</p>
+<pre><code class="language-bash">git tag -a v1.1 -m &quot;Pin sesuai papan saya&quot;
+git push origin v1.1
+</code></pre>
+<p>Dipakai <code>v1.1</code> karena <code>v1.0</code> sudah ada, ikut terbawa waktu clone. Beberapa menit kemudian, di halaman <strong>Releases</strong> muncul tiga file:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lampu-esp32.bin</code></td>
+<td>ESP32 biasa</td>
+</tr>
+<tr>
+<td><code>lampu-c6.bin</code></td>
+<td>ESP32-C6</td>
+</tr>
+<tr>
+<td><code>lampu-s3.bin</code></td>
+<td>ESP32-S3</td>
+</tr>
+</tbody>
+</table>
+<p>Menambah tipe di langkah 6 atau 7? Supaya ikut dirilis, tambahkan namanya di baris <code>for p in esp32 c6 s3</code> dalam <a href="https://github.com/hendrieepis/satu-kode-banyak-esp32/blob/main/.github/workflows/rilis.yml"><code>rilis.yml</code></a>.</p>
+<p>File ini untuk update lewat Wi-Fi seperti di episode 11, <a href="https://github.com/hendrieepis/Git-OTA">Git-OTA</a>. Program di repo ini sendiri belum bisa update lewat Wi-Fi.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../baca-dulu/" class="btn btn-neutral float-left" title="Baca ini dulu"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../tantangan/" class="btn btn-neutral float-right" title="Tantangan">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/satu-kode-banyak-esp32" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../baca-dulu/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../tantangan/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
