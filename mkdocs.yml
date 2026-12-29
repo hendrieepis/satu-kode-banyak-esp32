@@ -1,0 +1,21 @@
+site_name: Satu Kode, Banyak ESP32
+site_url: https://hendrieepis.github.io/satu-kode-banyak-esp32/
+site_description: Satu program untuk ESP32 biasa, ESP32-C6, dan ESP32-S3
+repo_url: https://github.com/hendrieepis/satu-kode-banyak-esp32
+edit_uri: ""
+theme:
+  name: readthedocs
+  locale: id
+  navigation_depth: 3
+extra_css: [gaya.css]
+markdown_extensions: [admonition, attr_list, md_in_html]
+validation:
+  anchors: warn
+nav:
+  - "Kenapa menarik": index.md
+  - "Baca ini dulu": baca-dulu.md
+  - "Langkah demi langkah": langkah.md
+  - "Tantangan": tantangan.md
+  - "Restart terus?": restart.md
+  - "Kalau ada masalah": masalah.md
+  - "Catatan": catatan.md

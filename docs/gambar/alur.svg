@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Satu program mengambil nomor pin dari papan.h sesuai tipe yang dikompilasi">
+<defs><marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff4dc"/></marker></defs>
+<rect width="1200" height="650" rx="28" fill="#1b2850"/>
+<rect x="40" y="50" width="320" height="130" rx="18" fill="#fff4dc"/><g text-anchor="middle" fill="#1c2b33"><text x="200.0" y="97" font-size="24" font-weight="700">1. main.cpp</text><text x="200.0" y="127" font-size="20">cuma bilang</text><text x="200.0" y="153" font-size="20">&quot;nyalakan RELAY&quot;</text></g>
+<rect x="440" y="50" width="320" height="130" rx="18" fill="#fff4dc"/><g text-anchor="middle" fill="#1c2b33"><text x="600.0" y="97" font-size="24" font-weight="700">2. papan.h</text><text x="600.0" y="127" font-size="20">RELAY itu</text><text x="600.0" y="153" font-size="20">pin berapa?</text></g>
+<rect x="840" y="50" width="320" height="130" rx="18" fill="#fff4dc"/><g text-anchor="middle" fill="#1c2b33"><text x="1000.0" y="110" font-size="24" font-weight="700">3. Tipe dipilih</text><text x="1000.0" y="140" font-size="20">esp32, c6, atau s3</text></g>
+<path d="M364 115H432" fill="none" stroke="#fff4dc" stroke-width="5" marker-end="url(#p)"/>
+<path d="M764 115H832" fill="none" stroke="#fff4dc" stroke-width="5" marker-end="url(#p)"/>
+<path d="M1000 184V252" fill="none" stroke="#fff4dc" stroke-width="5" marker-end="url(#p)"/>
+<rect x="840" y="260" width="320" height="130" rx="18" fill="#fff4dc"/><g text-anchor="middle" fill="#1c2b33"><text x="1000.0" y="320" font-size="24" font-weight="700">4. Kompilasi</text><text x="1000.0" y="350" font-size="20">di laptop</text></g>
+<path d="M836 325H768" fill="none" stroke="#fff4dc" stroke-width="5" marker-end="url(#p)"/>
+<rect x="440" y="260" width="320" height="130" rx="18" fill="#ffb238"/><g text-anchor="middle" fill="#1c2b33"><text x="600.0" y="307" font-size="24" font-weight="700">5. Dicari</text><text x="600.0" y="337" font-size="20">tipenya ada</text><text x="600.0" y="363" font-size="20">di papan.h?</text></g>
+<path d="M530 394V482" fill="none" stroke="#fff4dc" stroke-width="5" marker-end="url(#p)"/>
+<path d="M670 394V482" fill="none" stroke="#fff4dc" stroke-width="5" marker-end="url(#p)"/>
+<text x="496" y="445" text-anchor="middle" font-size="20" fill="#fff4dc">ya</text>
+<text x="716" y="445" text-anchor="middle" font-size="20" fill="#fff4dc">tidak</text>
+<rect x="220" y="490" width="360" height="115" rx="18" fill="#52d3a2"/><g text-anchor="middle" fill="#1c2b33"><text x="400.0" y="542" font-size="24" font-weight="700">Pinnya dipakai</text><text x="400.0" y="572" font-size="20">esp32: 26, c6: 19, s3: 2</text></g>
+<rect x="620" y="490" width="360" height="115" rx="18" fill="#f15b50"/><g text-anchor="middle" fill="#1c2b33"><text x="800.0" y="542" font-size="24" font-weight="700">Ditolak di laptop</text><text x="800.0" y="572" font-size="20">tidak sampai ke alat</text></g>
+</svg>
