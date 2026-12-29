@@ -1,0 +1,26 @@
+name: Rilis
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  rilis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install platformio
+      - run: pio run
+      - name: Beri nama sesuai tipenya
+        run: |
+          for p in esp32 c6 s3; do
+            cp .pio/build/$p/firmware.bin lampu-$p.bin
+          done
+      - run: gh release create "$GITHUB_REF_NAME" lampu-*.bin --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
